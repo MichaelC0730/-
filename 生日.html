@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { 
+    margin: 0; 
+    height: 100vh; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef, #ff9a9e);
+    background-size: 400% 400%;
+    animation: gradient 8s ease infinite;
+    font-family: 'Arial', sans-serif;
+  }
+  @keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  h1 { color: #ff6b6b; font-size: 3em; margin: 0; }
+  #name { color: #ff9a3d; font-size: 2.5em; font-weight: bold; }
+  .emoji { font-size: 4em; animation: spin 3s linear infinite; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="emoji">🎂✨🎁</div>
+    <h1>生日快乐！</h1>
+    <p id="name">亲爱的同事</p>
+    <p>愿你的每一天都充满阳光和欢笑！</p>
+  </div>
+  
+  <script>
+    // 🔥 每次只用改这一行！把"张三"改成寿星名字
+    document.getElementById('name').textContent = '亲爱的张家鹏';
+    
+    // 自动添加彩带动画
+    const colors = ['🎈', '🎊', '🎉', '✨'];
+    setInterval(() => {
+      const confetti = document.createElement('div');
+      confetti.innerHTML = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.position = 'fixed';
+      confetti.style.left = Math.random() * 100 + '%';
+      confetti.style.top = '-50px';
+      confetti.style.fontSize = '30px';
+      confetti.style.animation = 'fall 3s linear';
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 3000);
+    }, 500);
+  </script>
+  
+  <style>
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</body>
+</html>
